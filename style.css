@@ -3,11 +3,11 @@
   box-sizing: border-box;
   font-family: Tahoma, Arial, sans-serif;
   font-weight: bold;
-  --box-size: 50px; 
-  --title-font-size: 50px;
-  --main-font-size: 25px;
+  --box-size: min(50px, 4.5vw);
+  --title-font-size: var(--box-size);
+  --main-font-size: calc(var(--box-size) * 0.5);
   --popup-font-size: 15px;
-  --small-font-size: 8px;
+  --small-font-size: calc(var(--box-size) * 0.16);
   --bkg-color: #121213;
   --border-color: gray;
   --text-color: white;
@@ -27,6 +27,11 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.help img, .stats img, .refresh img {
+  width: 60%;
+  height: 60%;
 }
 .help {right: 10px;}
 .stats, .refresh {left: 10px;}
@@ -81,7 +86,7 @@ body {
   grid-template-columns: repeat(17, var(--box-size));
   grid-template-rows: repeat(6, var(--box-size));
   justify-content: center;
-  gap: 5px;
+  gap: min(5px, 0.5vw);
   padding: 10px;
 }
 .bottom-table {
@@ -89,7 +94,7 @@ body {
   grid-template-columns: repeat(14, var(--box-size));
   grid-template-rows: repeat(2, var(--box-size));
   justify-content: center;
-  gap: 5px;
+  gap: min(5px, 0.5vw);
   padding: 10px;
 }
 
@@ -175,3 +180,13 @@ body {
 #help-popup-W-description {grid-row: 1; grid-column: 2;}
 #help-popup-Al-description {grid-row: 2; grid-column: 2;}
 #help-popup-Se-description {grid-row: 3; grid-column: 2;}
+@media (max-width: 600px) {
+  .mass {
+    display: none;
+  }
+
+  #help-popup-content, #stats-popup-content {
+    width: 95%;
+    margin: 10px auto;
+  }
+}
